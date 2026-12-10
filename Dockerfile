@@ -1,4 +1,4 @@
-FROM node:24-alpine AS assets
+FROM node:26-alpine AS assets
 WORKDIR /app
 COPY . .
 RUN npm ci && npm run build
@@ -9,7 +9,7 @@ COPY . .
 # Platform reqs are checked by the runtime image, not this one.
 RUN composer install --no-dev --no-scripts --no-interaction --optimize-autoloader --ignore-platform-reqs
 
-FROM dunglas/frankenphp:1-php8.5
+FROM dunglas/frankenphp:1-php8.6
 # ponytail: sessions/cache on files inside the container; move to SQLite + volume with the first spec that persists data.
 ENV SERVER_NAME=:3000 \
     APP_ENV=production \

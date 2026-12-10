@@ -7,32 +7,32 @@ on:
 
 jobs:
   build-and-push:
-    # Runner ARM64 nativo (gratis en repos públicos): compila para la Pi sin emular con QEMU
+    # Native ARM64 runner (free for public repos): builds for the Pi without QEMU emulation
     runs-on: ubuntu-24.04-arm
     permissions:
       contents: read
       packages: write
 
     steps:
-      - name: Descargar repo
+      - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Iniciar sesión en GitHub Container Registry
+      - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Configurar Docker Buildx (para compilar en ARM64 si tu Pi lo requiere)
+      - name: Set up Docker Buildx (to build for ARM64 if the Pi needs it)
         uses: docker/setup-buildx-action@v3
 
-      - name: Compilar y subir imagen Docker
+      - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
           context: .
           push: true
-          # La Raspberry suele ser ARM64 (o ARMv7 en modelos antiguos)
+          # The Raspberry Pi is usually ARM64 (or ARMv7 on older models)
           platforms: linux/arm64
           tags: ghcr.io/${{ github.repository }}:latest
 
@@ -41,13 +41,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Instalar cloudflared
+      - name: Install cloudflared
         run: |
           curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null
           echo "deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main" | sudo tee /etc/apt/sources.list.d/cloudflared.list
           sudo apt-get update && sudo apt-get install -y cloudflared
 
-      - name: Configurar clave y túnel SSH
+      - name: Configure SSH key and tunnel
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
@@ -63,18 +63,18 @@ jobs:
           EOF
           chmod 600 ~/.ssh/config
 
-      - name: Desplegar en la Raspberry
+      - name: Deploy to the Raspberry Pi
         run: |
           ssh pi-deploy << 'EOF'
             set -e
             cd ~/play-next
             
-            # Descarga la nueva imagen que se acaba de subir a GHCR
+            # Pull the image that was just pushed to GHCR
             docker compose pull
             
-            # Levanta el contenedor con la nueva versión (sin downtime perceptible)
+            # Recreate the container with the new version (no noticeable downtime)
             docker compose up -d --remove-orphans
             
-            # Limpia imágenes viejas para no llenar la tarjeta SD de la Pi
+            # Remove old images so they don't fill the Pi's SD card
             docker image prune -f
           EOF
