@@ -1,6 +1,6 @@
 # 001 · Esquema de datos
 
-- **Estado:** aprobada
+- **Estado:** referencia: análisis del dominio; no se implementa en bloque, cada spec toma de aquí solo lo que necesita
 - **Fecha:** 2026-10-22 (revisión 5)
 
 ## 1. Contexto y objetivo

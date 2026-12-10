@@ -1,6 +1,6 @@
 # 001 · Esquema de datos — Plan
 
-- **Estado:** borrador, pendiente de aprobación
+- **Estado:** referencia: análisis del dominio; no se implementa en bloque, cada spec toma de aquí solo lo que necesita
 - **Fecha:** 2026-11-02
 - **Spec:** [spec.md](spec.md), revisión 5 (aprobada)
 

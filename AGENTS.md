@@ -1,31 +1,35 @@
 # AGENTS.md
 
 ## Proyecto
-- `play-next`: herramienta para reducir el backlog de juegos recomendando qué jugar según las plataformas disponibles, el tiempo y el estilo de juego. Visión y glosario en `docs/product.md`.
-- Laravel 13 multipágina con Blade: cada módulo de negocio en `app/<Módulo>/`, modelos Eloquent en `app/Models/`, controladores en `app/Http/Controllers/`.
-- Principios en `docs/constitution.md`; specs en `specs/NNN-nombre/` con `spec.md`, `plan.md` y `tasks.md`.
+- `play-next` recomienda qué jugar del backlog según las plataformas disponibles, el tiempo y el estilo de juego. Visión, glosario y hoja de ruta en `docs/product.md`; principios técnicos en `docs/constitution.md`.
+- Laravel 13 con Blade: lógica de negocio en `app/<Módulo>/`, modelos en `app/Models/` y controladores en `app/Http/Controllers/`.
 
 ## Comandos
-- Instalar: `composer run setup`.
-- Ejecutar en local: `composer run dev` (solo con petición expresa).
-- Tests: `php artisan test`.
+- Instalar en un clon nuevo: `composer run setup`. No lo ejecutes en una copia ya instalada: regenera `APP_KEY` en `.env`.
+- Ejecutar en local: `composer run dev` (servidor en `http://localhost:8000` y Vite), solo con petición expresa.
+- Tests: `php artisan test`; uno solo: `php artisan test --filter=nombre_del_test`.
 - Formatear: `vendor/bin/pint`; comprobar sin modificar: `vendor/bin/pint --test`.
 - Build de assets: `npm run build`.
+- Rehacer la base de datos local: `php artisan migrate:fresh --seed` (borra todos los datos locales).
 
-## Estilo
-- PHP ≥ 8.5 y Laravel 13; usa solo las dependencias del esqueleto oficial (ver principio 1 de la constitución).
-- Declara tipos nativos en parámetros, retornos y propiedades.
-- Empieza cada fichero PHP nuevo con `declare(strict_types=1);`.
-- Escribe código, identificadores y comentarios en inglés; textos de interfaz y documentación en español.
-- En `app/<Módulo>/` no importes `Illuminate\Http` ni renderices vistas.
+## Convenciones
+- Empieza cada fichero PHP nuevo con `declare(strict_types=1);` y declara tipos nativos en parámetros, retornos y propiedades.
+- Usa los nombres en código del glosario de `docs/product.md`.
+- Laravel solo trae sus mensajes (validación, errores) en inglés y el locale es `en` (`config/app.php`): tradúcelos en la primera spec con formularios.
+
+## Flujo
+- Las specs viven en `specs/NNN-nombre/` con `spec.md` y `plan.md`. La activa es la de número más alto, salvo que el usuario indique otra; la siguiente es la `002`.
+- Antes de tocar código, lee `docs/constitution.md`, `docs/product.md` y la spec activa.
+- Para el esquema de datos, parte de `docs/referencia/001-db-schema/` (análisis del dominio, no una spec: no lo implementes en bloque) y toma solo lo que necesite la spec activa.
+- Una tarea por sesión; un commit no mezcla tareas distintas. Al terminarla, con los tests en verde, marca su casilla en `plan.md` y añade 3-5 líneas a su bitácora.
+- Si una spec cambia la visión o el vocabulario, actualiza `docs/product.md` en la misma tarea; al cerrar una rebanada, quítala de su hoja de ruta.
 
 ## Reglas
-- Lee `docs/constitution.md`, `docs/product.md` y la spec activa (`spec.md`, `plan.md`, `tasks.md`) antes de tocar código.
-- La spec activa es la de número más alto en `specs/`, salvo que el usuario indique otra.
-- Si la implementación debe desviarse de `spec.md` o `plan.md`, propón antes el cambio y espera aprobación.
-- Si algo contradice la constitución o falta una decisión, para y pregunta; nunca supongas.
+- No modifiques sin petición expresa `docs/constitution.md`, las specs aprobadas o cerradas (salvo casillas y bitácora), las dependencias de `composer.json` y `package.json` ni `.env`.
+- Migraciones: hasta el primer despliegue con datos reales (principio 5), edita las de creación del dominio y ejecuta `php artisan migrate:fresh`; después, no modifiques ninguna aplicada: crea una nueva.
+- Pregunta antes de decidir lo caro de revertir: datos persistidos, contratos públicos, seguridad, borrados y dependencias. Lo menor, decídelo con la opción más simple y anótalo como supuesto en `plan.md`.
 - No levantes la aplicación ni ningún servidor sin petición expresa; tests, Pint y builds sí.
-- No modifiques sin petición expresa: `docs/constitution.md`, `spec.md` y `plan.md` de cualquier spec, las dependencias de `composer.json` y `package.json`, las migraciones existentes en `database/migrations/` ni `.env`.
+- No hagas push: cada push a `main` despliega (`.github/workflows/deploy.yml`).
 
 ## Al terminar cualquier tarea
 - Ejecuta `php artisan test` y confirma que está en verde.
@@ -33,5 +37,4 @@
 - Si tocaste vistas o assets, ejecuta `npm run build` y confirma que termina sin errores.
 - Ejecuta `grep -rnF 'Illuminate\Http' app --exclude-dir=Http` y confirma que no devuelve nada.
 - Confirma que cada fichero PHP nuevo empieza con `declare(strict_types=1);`.
-- Marca en `tasks.md` como `- [x]` las tareas completadas, solo con los tests en verde.
 - Indica en tu respuesta el resultado de cada comprobación.
