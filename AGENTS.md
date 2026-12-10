@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Proyecto
-- `play-next`: herramienta que recomienda qué juego jugar según el tiempo disponible, el estado de ánimo y la plataforma.
+- `play-next`: herramienta para reducir el backlog de juegos recomendando qué jugar según las plataformas disponibles, el tiempo y el estilo de juego. Visión y glosario en `docs/product.md`.
 - Laravel 13 multipágina con Blade: cada módulo de negocio en `app/<Módulo>/`, modelos Eloquent en `app/Models/`, controladores en `app/Http/Controllers/`.
 - Principios en `docs/constitution.md`; specs en `specs/NNN-nombre/` con `spec.md`, `plan.md` y `tasks.md`.
 
@@ -20,7 +20,7 @@
 - En `app/<Módulo>/` no importes `Illuminate\Http` ni renderices vistas.
 
 ## Reglas
-- Lee `docs/constitution.md` y la spec activa (`spec.md`, `plan.md`, `tasks.md`) antes de tocar código.
+- Lee `docs/constitution.md`, `docs/product.md` y la spec activa (`spec.md`, `plan.md`, `tasks.md`) antes de tocar código.
 - La spec activa es la de número más alto en `specs/`, salvo que el usuario indique otra.
 - Si la implementación debe desviarse de `spec.md` o `plan.md`, propón antes el cambio y espera aprobación.
 - Si algo contradice la constitución o falta una decisión, para y pregunta; nunca supongas.

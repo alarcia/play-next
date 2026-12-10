@@ -1,2 +1,2 @@
 # play-next
-Context-aware game decision tool matching your pending library to your available time, mood, and platform
+Herramienta para reducir el backlog de juegos: recomienda qué jugar según las plataformas disponibles, el tiempo y el estilo de juego. Visión y glosario en [docs/product.md](docs/product.md).
