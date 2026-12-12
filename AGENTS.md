@@ -20,6 +20,7 @@
 ## Flujo
 - Las specs viven en `specs/NNN-nombre/` con `spec.md` y `plan.md`. La activa es la de número más alto, salvo que el usuario indique otra; la siguiente es la `002`.
 - Antes de tocar código, lee `docs/constitution.md`, `docs/product.md` y la spec activa.
+- Los bugs y los cambios pequeños (caben en una sesión y no tocan datos persistidos ni contratos públicos) van sin spec.
 - Para el esquema de datos, parte de `docs/referencia/001-db-schema/` (análisis del dominio, no una spec: no lo implementes en bloque) y toma solo lo que necesite la spec activa.
 - Una tarea por sesión; un commit no mezcla tareas distintas. Al terminarla, con los tests en verde, marca su casilla en `plan.md` y añade 3-5 líneas a su bitácora.
 - Si una spec cambia la visión o el vocabulario, actualiza `docs/product.md` en la misma tarea; al cerrar una rebanada, quítala de su hoja de ruta.
