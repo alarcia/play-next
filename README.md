@@ -1,6 +1,6 @@
 <div align="center">
 
-  <h1>play-next</h1>
+  <h1><img src="assets/logo.png" alt="" height="40" valign="middle"> play-next</h1>
 
   <p>
     <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white" alt="PHP" /></a>

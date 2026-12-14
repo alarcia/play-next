@@ -4,6 +4,10 @@
 
 play-next recomienda qué juego de tu biblioteca jugar en cada momento con un fin: **reducir el backlog**. Eso significa terminar lo empezado, dar salida a las compras antiguas, aprovechar las suscripciones antes de que caduquen, vender pronto los juegos físicos que ya no quieres y, de paso, comprar menos. Para elegir tiene en cuenta las plataformas que tienes a mano, el tiempo disponible, el estilo de juego que te apetece, lo cerca que estás de terminarlo o completarlo, tu prioridad, las suscripciones que caducan, los físicos por vender, la antigüedad de la compra y, si quieres, la novedad. **No es una herramienta de coleccionismo ni una lista de deseos:** no gestiona ediciones ni precios, ni juegos sin publicar.
 
+## Identidad visual
+
+El logo combina un triángulo de reproducción con bloques ascendentes: elegir qué jugar y avanzar en el backlog. La paleta usa azul profundo (`#274760`) y arena cálida (`#B98B5A`), con formas geométricas planas; usa el logo bicolor sobre fondos claros y la variante monocroma arena sobre fondos oscuros. La interfaz usa actualmente Instrument Sans.
+
 ## Usuarios
 
 - **Ahora (MVP):** un único usuario, que también es el administrador, sin registro ni inicio de sesión.
