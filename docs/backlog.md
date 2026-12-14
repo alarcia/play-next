@@ -13,6 +13,11 @@ Ideas pendientes, de más a menos prioritaria. El MVP llega hasta «Plataformas 
 - Aplazar: caro, porque lo que hay que traducir crece con cada spec y las pantallas dependen de la regla.
 - Notas: el MVP se publica en español.
 
+### Logo de la aplicación
+- Qué: crear un logo y usarlo en la aplicación, el favicon y el README.
+- Tamaño: cambio pequeño.
+- Aplazar: barato, porque se añade o se sustituye sin rehacer nada.
+
 ### Plataformas que tienes
 - Qué: marcar las plataformas en posesión, partiendo de un catálogo precargado.
 - Tamaño: rebanada.
