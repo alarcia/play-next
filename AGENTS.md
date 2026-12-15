@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Proyecto
-- `play-next` recomienda qué jugar del backlog según las plataformas disponibles, el tiempo y el estilo de juego. Visión, glosario y hoja de ruta en `docs/product.md`; principios técnicos en `docs/constitution.md`.
+- `play-next` recomienda qué jugar del backlog según las plataformas disponibles, el tiempo y el estilo de juego. Visión y glosario en `docs/product.md`; hoja de ruta en `docs/backlog.md`; principios técnicos en `docs/constitution.md`.
 - Laravel 13 con Blade: lógica de negocio en `app/<Módulo>/`, modelos en `app/Models/` y controladores en `app/Http/Controllers/`.
 
 ## Comandos
@@ -18,7 +18,7 @@
 - Laravel solo trae sus mensajes (validación, errores) en inglés y el locale es `en` (`config/app.php`): tradúcelos en la primera spec con formularios.
 
 ## Flujo
-- Las specs viven en `specs/NNN-nombre/` con `spec.md` y `plan.md`. La activa es la de número más alto, salvo que el usuario indique otra; la siguiente es la `002`.
+- Las specs viven en `specs/NNN-nombre/` con `spec.md` y `plan.md`. La activa es la de número más alto, salvo que el usuario indique otra; al empezar, usa `001` y después sigue con el número más alto de `specs/` más uno.
 - Antes de tocar código, lee `docs/constitution.md`, `docs/product.md` y la spec activa.
 - Los bugs y los cambios pequeños (caben en una sesión y no tocan datos persistidos ni contratos públicos) van sin spec.
 - Para el esquema de datos, parte de `docs/referencia/001-db-schema/` (análisis del dominio, no una spec: no lo implementes en bloque) y toma solo lo que necesite la spec activa.

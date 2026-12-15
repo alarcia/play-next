@@ -2,11 +2,6 @@
 
 Ideas pendientes, de más a menos prioritaria. El MVP llega hasta «Plataformas y servicios de suscripción».
 
-### Hoja de ruta única
-- Qué: quitar la «Hoja de ruta» de `docs/product.md` y hacer que `AGENTS.md` apunte a `docs/backlog.md`.
-- Tamaño: cambio pequeño.
-- Aplazar: caro, porque las dos listas divergen.
-
 ### Documentación en inglés y reglas de idioma
 - Qué: traducir la documentación y enmendar el principio 6: documentación en inglés e interfaz multiidioma con `__()`.
 - Tamaño: cambio pequeño.
