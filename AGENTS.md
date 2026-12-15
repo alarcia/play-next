@@ -15,7 +15,8 @@
 ## Convenciones
 - Empieza cada fichero PHP nuevo con `declare(strict_types=1);` y declara tipos nativos en parámetros, retornos y propiedades.
 - Usa los nombres en código del glosario de `docs/product.md`.
-- Laravel solo trae sus mensajes (validación, errores) en inglés y el locale es `en` (`config/app.php`): tradúcelos en la primera spec con formularios.
+- Escribe en español los textos de interfaz y pásalos por `__()` desde la primera pantalla, para facilitar futuras traducciones.
+- En la primera spec con formularios, configura el locale en español y traduce los mensajes de validación y error de Laravel, que de serie están en inglés.
 
 ## Flujo
 - Las specs viven en `specs/NNN-nombre/` con `spec.md` y `plan.md`. La activa es la de número más alto, salvo que el usuario indique otra; al empezar, usa `001` y después sigue con el número más alto de `specs/` más uno.

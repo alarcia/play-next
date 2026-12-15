@@ -2,12 +2,6 @@
 
 Ideas pendientes, de más a menos prioritaria. El MVP llega hasta «Plataformas y servicios de suscripción».
 
-### Documentación en inglés y reglas de idioma
-- Qué: traducir la documentación y enmendar el principio 6: documentación en inglés e interfaz multiidioma con `__()`.
-- Tamaño: cambio pequeño.
-- Aplazar: caro, porque lo que hay que traducir crece con cada spec y las pantallas dependen de la regla.
-- Notas: el MVP se publica en español.
-
 ### Logo de la aplicación
 - Qué: crear un logo y usarlo en la aplicación, el favicon y el README.
 - Tamaño: cambio pequeño.
@@ -108,10 +102,10 @@ Ideas pendientes, de más a menos prioritaria. El MVP llega hasta «Plataformas 
 - Aplazar: barato.
 - Notas: los vendidos no se proponen, pero cuentan para las estadísticas.
 
-### Inglés y selector de idioma
-- Qué: traducir la interfaz y los catálogos de serie y permitir elegir idioma.
+### Otros idiomas y selector de idioma
+- Qué: añadir traducciones para otros idiomas en la interfaz y los catálogos de serie, y permitir elegir idioma.
 - Tamaño: rebanada.
-- Aplazar: barato, con los textos ya en `__()`.
+- Aplazar: barato; la interfaz empieza en español y sus textos usan `__()` desde la primera pantalla.
 
 ### Principio de seguridad y operación
 - Qué: añadirlo a la constitución antes de abrir la aplicación a más personas.
@@ -187,3 +181,8 @@ Ideas pendientes, de más a menos prioritaria. El MVP llega hasta «Plataformas 
 - Tamaño: rebanada.
 - Aplazar: barato.
 - Notas: choca con «no gestiona ediciones»; habrá que actualizar `docs/product.md`.
+
+### Traducir la documentación si crece el proyecto
+- Qué: traducir la documentación al inglés si play-next deja de ser una prueba piloto.
+- Tamaño: rebanada.
+- Aplazar: barato mientras el proyecto se documente en español.
